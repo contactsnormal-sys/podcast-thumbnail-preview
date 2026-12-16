@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Podcast thumbnail preview · 2J LAMBRE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:36px 16px;max-width:784px;background:#f5f4ee;color:#192b29;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;color:#17624f;font:bold 12px monospace;letter-spacing:.08em}
+h1{font-size:clamp(28px,6vw,42px);letter-spacing:-.05em;margin:24px 0 0;line-height:1.15}
+p{margin:10px 0 22px}
+nav,section,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{padding:14px 0;border-block:1px solid #ced5cc;font-size:14px}
+label,button,select{cursor:pointer}
+input{accent-color:#15614f}
+button,select,.pick{font:600 14px system-ui;color:inherit;background:white;border:1px solid #b7c2bb;border-radius:8px;padding:9px 12px}
+.pick{position:relative;background:#155f4b;color:white;border:none}
+.pick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.pick:focus-within,button:focus-visible,select:focus-visible{outline:3px solid #d46425;outline-offset:2px}
+button:hover,.pick:hover{box-shadow:0 0 0 2px #79bda5}
+section{margin:22px 0;justify-content:center;align-items:stretch}
+article{background:white;border:1px solid #dce0d8;padding:16px;border-radius:16px;flex:1 1 354px;min-width:0}
+strong{font-size:14px}
+figure{margin:14px auto;width:var(--size,320px);max-width:100%;position:relative}
+img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+.mono img{filter:grayscale(1)}
+.time figure:after{content:"48:12";position:absolute;right:5px;bottom:5px;background:#000d;color:white;font:600 12px system-ui;border-radius:4px;padding:2px 5px}
+small,output{display:block;font:13px/1.6 system-ui;color:#425e58}
+footer{margin-top:14px;gap:10px}
+aside{font-size:15px;border-left:4px solid #e58548;padding-left:14px}
+</style>
+<header><span>2J LAMBRE</span><span>OFFLINE / 16×9</span></header>
+<h1>Podcast thumbnail preview</h1>
+<p>Compare two episode designs at phone size. Your images stay on this device.</p>
+<nav aria-label="Preview settings">
+<label>Width <select id="width"><option value="320">320 px</option><option value="240">240 px</option><option value="160">160 px</option></select></label>
+<label><input type="checkbox" id="time" checked> Duration badge</label>
+<label><input type="checkbox" id="mono"> Grayscale</label>
+</nav>
+<section aria-label="Comparison"></section>
+<aside><b>Try the glance test.</b> Switch to 160 px and look away. When you look back, which headline can you read first? Check the bottom right for hidden details.</aside>
+<template>
+<article>
+<strong></strong>
+<figure><img alt=""></figure>
+<small></small>
+<footer><label class="pick">Choose image<input type="file" accept="image/jpeg,image/png,image/webp"></label><button>Reset</button></footer>
+<output role="status"></output>
+</article>
+</template>
+<script>
+const panel = document.querySelector('section');
+const widthPicker = document.querySelector('#width');
+widthPicker.onchange = () => panel.style.setProperty('--size', widthPicker.value + 'px');
+for (const box of document.querySelectorAll('nav input')) {
+  box.onchange = () => panel.classList.toggle(box.id, box.checked);
+  box.onchange();
+}
+function addSlot(letter, sample, title) {
+  const card = document.querySelector('template').content.firstElementChild.cloneNode(true);
+  const input = card.querySelector('input');
+  const status = card.querySelector('output');
+  const frame = card.querySelector('figure');
+  card.querySelector('strong').textContent = 'Design ' + letter;
+  input.setAttribute('aria-label', 'Choose image ' + letter);
+  card.querySelector('button').setAttribute('aria-label', 'Reset ' + letter);
+  panel.append(card);
+  let activeURL, revision = 0;
+  function display(src, alt, local) {
+    const id = ++revision;
+    const image = new Image();
+    image.alt = alt;
+    status.textContent = 'Loading…';
+    image.onload = () => {
+      if (id !== revision) {
+        if (local) URL.revokeObjectURL(src);
+        return;
+      }
+      if (activeURL) URL.revokeObjectURL(activeURL);
+      activeURL = local ? src : null;
+      frame.replaceChildren(image);
+      const w = image.naturalWidth, h = image.naturalHeight;
+      status.textContent = w + ' × ' + h + (w*9 === h*16 ? ' · 16:9' : ' · Center cropped to 16:9');
+    };
+    image.onerror = () => {
+      if (local) URL.revokeObjectURL(src);
+      if (id === revision) status.textContent = local ? 'Cannot read image. Try another file.' : 'Example unavailable. Choose a local image.';
+    };
+    image.src = src;
+  }
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type)) {
+      status.textContent = 'Choose a PNG, JPEG or WebP file.';
+      return;
+    }
+    display(URL.createObjectURL(file), 'Local design ' + letter, true);
+  };
+  new ResizeObserver(() => {
+    card.querySelector('small').textContent = Math.round(frame.getBoundingClientRect().width) + ' CSS px wide';
+  }).observe(frame);
+  card.querySelector('button').onclick = () => display(sample, title, false);
+  display(sample, title, false);
+}
+addSlot('A','sample-1-replay.png','Why your brain replays it');
+addSlot('B','sample-2-boundaries.png','Say no. No guilt.');
+</script>
+</html>
