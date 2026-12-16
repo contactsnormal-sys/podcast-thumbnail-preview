@@ -13,13 +13,13 @@ Compare two video podcast thumbnails offline before publishing an episode. Check
 
 ## What to look for
 
-- At 160 px, read the headline before the subtitle. In the replay example, does the yellow line still stand out?
+- At 160 px, can you read the headline at a glance? In the replay example, does “3 A.M.” still stand out?
 - Turn on **Grayscale** to see whether the lettering still separates from the background without color.
-- Toggle **Duration badge**. In the boundaries example, notice how the headline stays clear of the bottom right.
+- Toggle **Duration badge**. In both examples, notice how the headline stays clear of the bottom right.
 
 These are approximate feed sizes with a simulated timestamp. Actual apps vary.
 
-Tool and original illustrations by **2J LAMBRE**.
+Tool and thumbnail designs by **2J LAMBRE**. The people in the sample images are AI-generated and do not depict real persons.
 
 ## Order custom thumbnails
 
