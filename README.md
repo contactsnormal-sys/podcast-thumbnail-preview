@@ -19,4 +19,17 @@ Compare two video podcast thumbnails offline before publishing an episode. Check
 
 These are approximate feed sizes with a simulated timestamp. Actual apps vary.
 
-Tool and original illustrations by **2J LAMBRE**. Available for custom thumbnail work at contactsnormal@gmail.com.
+Tool and original illustrations by **2J LAMBRE**.
+
+## Order custom thumbnails
+
+For one weekly video podcast episode:
+
+- three to four thumbnail concepts, you pick two;
+- one round of revisions, then final 1280 × 720 variants for A/B testing;
+- delivery on an agreed weekday;
+- **USD 125 per week**, week by week, no longer commitment.
+
+AI-assisted tools are used; tell us if that is not welcome. The two samples above are demonstration work, not client work.
+
+**Ask:** [open a request](https://github.com/contactsnormal-sys/podcast-thumbnail-preview/issues/new) or write to contactsnormal@gmail.com. Requests on GitHub are public: do not post private details there. Scope, price, delivery day and payment method are confirmed in writing before any work starts. Nothing is charged for asking, and no payment is taken on this page.
